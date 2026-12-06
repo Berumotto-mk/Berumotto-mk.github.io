@@ -12,6 +12,17 @@ JD Logistics disclosed that the cold-storage version of its Zhilang system ran f
 
 As of **December 7, 2026**, I am looking at three questions. What operational data can each company readily collect? Which established business benefits if the robots work better? Can it deploy the same system at comparable cost outside its own operations? This comparison uses public financial filings, product documentation, and technical reports for eight companies. Kilometers driven, orders handled, workstation trials, and model benchmarks answer different questions about scale.
 
+## Official product pages and demos
+
+- **JD.com** · [Wolf Series robot catalog and Zhilang warehouse system](https://lang.jdl.com/) · [Zhilang tote-to-person demo on JD Logistics' official channel](https://www.youtube.com/watch?v=JxZ2GFROBtE) · [JoyInside hardware interaction platform](https://joyinside.com/)
+- **Meituan** · [Fourth-generation M-Drone 4L winch-delivery drone and docking station](https://www.meituan.com/news/NN260522185005269) · [Automated delivery vehicle and Bumblebee robot overview](https://www.meituan.com/technology) · [Bumblebee airport delivery case study](https://www.meituan.com/news/NN260227211002715)
+- **Alibaba** · [Qwen-Robot Suite](https://qwen.ai/blog?id=qwen-robotsuite) · [Demo of Qwen controlling a quadruped robot](https://qwen.ai/blog?id=qwen3.7&locale=en) · [Cainiao GT autonomous delivery vehicle](https://www.cainiao.com/technology-unmanned-vehicles.html?from=subHeaderClick)
+- **Tencent** · [Tairos platform and Unitree G1 visitor guidance pilot in Dunhuang](https://tairos.tencent.com/) · [Tairos model demo videos](https://tairos.tencent.com/models) · [Apexio embodied agent demos](https://tairos.tencent.com/apexio/index.html?lang=zh)
+- **Huawei** · [CloudRobo development platform and product video](https://www.huaweicloud.com/product/cloudrobo.html) · [Industrial inspection robots developed with YOUIBOT](https://www.huaweicloud.com/partners/case/jushenzhineng/youaizhihe.html) · [WM1.2 world model launch event (sign-in required for replay)](https://www.huaweicloud.com/about/live/261116.html)
+- **Xiaomi** · [CyberDog 2 quadruped robot product page](https://www.mi.com/cyberdog2) · [Robotics on Xiaomi's technology site](https://tech.mi.com/tech) · [Official Xiaomi-Robotics-1 foundation model project](https://github.com/XiaomiRobotics/Xiaomi-Robotics-1)
+- **ByteDance** · [Seed GR-3 demos with the ByteMini dual-arm mobile robot](https://seed.bytedance.com/zh/gr3) · [GR-RL shoe-lacing demo on a real robot](https://seed.bytedance.com/zh/gr_rl)
+- **Baidu** · [Apollo RT6 autonomous vehicle product page](https://www.apollo.auto/robotaxi/) · [Apollo Go robotaxi service](https://www.apollogo.com/) · [Baidu AI Cloud case study with the Beijing Humanoid Robot Innovation Center](https://cloud.baidu.com/customer/case/renxing.html)
+
 ## Where the eight companies are starting
 
 | Company | Established business it can build on | Public robotics progress | Next commercial metric to track |
