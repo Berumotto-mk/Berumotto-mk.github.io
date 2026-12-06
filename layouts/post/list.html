@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ $categories := slice "market" "technology" "life" }}
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $classified := where $posts "Params.categories" "intersect" $categories }}
+{{ $view := .Params.view | default "card" }}
+
+<div class="max-w-prose mx-auto flex justify-center">
+  <article class="prose prose-slate lg:prose-xl dark:prose-invert">
+    <h1 class="lg:text-6xl">{{ .Title }}</h1>
+    {{ .Content }}
+  </article>
+</div>
+
+<div class="container max-w-screen-lg mx-auto px-6">
+  <nav aria-label="{{ T "blog_categories" }}" class="flex flex-wrap justify-center gap-3 py-5">
+    {{ range $categories }}
+      <a href="#{{ . }}" class="rounded border border-gray-300 px-4 py-2 font-medium hover:text-primary-700 dark:border-gray-700 dark:hover:text-primary-300">
+        {{ T (printf "blog_category_%s" .) }}
+      </a>
+    {{ end }}
+  </nav>
+
+  {{ range $category := $categories }}
+    {{ $entries := where $posts "Params.categories" "intersect" (slice $category) }}
+    {{ if eq $category "technology" }}
+      {{ $entries = sort (union $entries (complement $classified $posts)) "Date" "desc" }}
+    {{ end }}
+    <section id="{{ $category }}" aria-labelledby="heading-{{ $category }}" class="border-t border-gray-200 py-6 dark:border-gray-700" style="scroll-margin-top: 6rem">
+      <h2 id="heading-{{ $category }}" class="text-2xl font-semibold text-gray-900 dark:text-white">
+        {{ T (printf "blog_category_%s" $category) }}
+      </h2>
+      {{ if $entries }}
+        {{ partial "functions/render_view" (dict "fragment" "start" "page" $ "item" $ "view" $view "config" (dict "len" (len $entries))) }}
+        {{ range $index, $entry := $entries }}
+          {{ partial "functions/render_view" (dict "page" $ "item" $entry "view" $view "index" $index) }}
+        {{ end }}
+        {{ partial "functions/render_view" (dict "fragment" "end" "page" $ "item" $ "view" $view) }}
+      {{ else }}
+        <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">{{ T "blog_category_empty" }}</p>
+      {{ end }}
+    </section>
+  {{ end }}
+</div>
+
+{{ end }}

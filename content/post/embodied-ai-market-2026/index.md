@@ -1,6 +1,7 @@
 ---
 title: "The Embodied AI Market in 2026: Who Sells the Robots, and Who Sells Their Brains?"
 date: 2026-12-07T00:00:00+08:00
+categories: [market]
 summary: "A December 4, 2026 market snapshot comparing listed robotics companies, tech giants, and foundation-model developers, with a closer look at financial results, funding, and commercialization."
 tags:
   - Embodied AI

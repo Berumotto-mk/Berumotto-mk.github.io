@@ -1,6 +1,7 @@
 ---
 title: "How China's Tech Giants Build Robotics Businesses: From JD Warehouses to Xiaomi's Auto Assembly Line"
 date: 2026-12-07T00:00:00+08:00
+categories: [market]
 summary: "A comparison of how Tencent, Alibaba, JD.com, Meituan, Xiaomi, Huawei, ByteDance, and Baidu are using established businesses to develop, test, and monetize robotics."
 tags:
   - Embodied AI

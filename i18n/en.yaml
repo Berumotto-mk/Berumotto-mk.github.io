@@ -1,0 +1,10 @@
+- id: blog_categories
+  translation: Blog categories
+- id: blog_category_market
+  translation: Market
+- id: blog_category_technology
+  translation: Technology
+- id: blog_category_life
+  translation: Life
+- id: blog_category_empty
+  translation: No posts yet.

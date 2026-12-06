@@ -1,6 +1,6 @@
 import {marked} from './vendor/marked.esm.js';
 import DOMPurify from '/notes/_shared/vendor/purify.es.mjs';
-import {REPO,BRANCH,newDraft,today,parsePost,postPath,validate,serializePost,decode,commitPost} from './core.js?v=402f4039c5';
+import {REPO,BRANCH,blogCategory,newDraft,today,parsePost,postPath,validate,serializePost,decode,commitPost} from './core.js?v=70d8ad4aff';
 import {setupMilkdown} from './milkdown/editor.js?v=ea459a3795';
 
 const $=id=>document.getElementById(id), apiRoot=`https://api.github.com/repos/${REPO}`;
@@ -28,7 +28,11 @@ async function db(action,value) {
   });
 }
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
-function readFields(){for(const name of fields)current[name]=name==='body'&&richEditor?richEditor.read():$(name).value;current.updatedAt=Date.now();}
+function readFields(){
+  for(const name of fields)current[name]=name==='body'&&richEditor?richEditor.read():$(name).value;
+  current.category=$('category').value;
+  current.updatedAt=Date.now();
+}
 async function persist(){
   clearTimeout(timer);readFields();
   if(!current.path&&!current.title.trim()&&!current.body.trim()&&!current.summary.trim()&&!current.tags.trim()&&!current.assets.length){unsaved=false;return true;}
@@ -54,6 +58,7 @@ function publicUrl(){
 function showDraft(draft){
   current=structuredClone(draft);unsaved=false;
   for(const name of fields)$(name).value=current[name]||'';
+  $('category').value=blogCategory(current.category||current.front?.categories?.[0]);
   for(const url of imageUrls.values())URL.revokeObjectURL(url);imageUrls.clear();
   $('slug').disabled=Boolean(current.path);
   $('editor-heading').textContent=current.path?'编辑文章':'写一篇新文章';
@@ -119,7 +124,7 @@ async function refreshPosts(){
 }
 function setBusy(value){
   busy=value;
-  for(const element of document.querySelectorAll('button,input,textarea'))element.disabled=value;
+  for(const element of document.querySelectorAll('button,input,textarea,select'))element.disabled=value;
   if(!value)$('slug').disabled=Boolean(current.path);
   const previewing=$('preview-tab').getAttribute('aria-pressed')==='true';
   richEditor?.setReadonly(value||previewing);
@@ -184,6 +189,7 @@ $('image-file').onchange=async event=>{
   }catch(error){status(error.message,true);}finally{event.target.value='';}
 };
 for(const name of fields.filter(name=>name!=='body'))$(name).addEventListener('input',changed);
+$('category').addEventListener('change',changed);
 $('editor').onsubmit=event=>event.preventDefault();
 $('write-tab').onclick=()=>selectView(false);$('preview-tab').onclick=()=>{readFields();selectView(true);};
 $('new').onclick=async()=>{if(busy)return;if(!await persist())return;const draft=newDraft();draft.slug=`post-${today().replaceAll('-','')}-${draft.id.slice(0,6)}`;showDraft(draft);await persist();$('title').focus();};

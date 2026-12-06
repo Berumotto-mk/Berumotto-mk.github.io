@@ -4,6 +4,9 @@ export const REPO = 'Berumotto-mk/Berumotto-mk.github.io';
 export const BRANCH = 'main';
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function today() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+export function blogCategory(value) {
+  return ['market','technology','life'].includes(value) ? value : 'technology';
+}
 export function newDraft() {
   return { id:crypto.randomUUID(), title:'',slug:'',date:today(),summary:'',tags:'',body:'',front:{},path:null,baseSha:null,assets:[],updatedAt:Date.now() };
 }
@@ -32,6 +35,7 @@ export function validate(draft) {
 export function serializePost(draft) {
   validate(draft);
   const front = {...draft.front,title:draft.title.trim(),date:draft.date,summary:draft.summary.trim(),tags:draft.tags.split(/[,，]/).map(s=>s.trim()).filter(Boolean),draft:false,lastmod:new Date().toISOString()};
+  front.categories = [blogCategory(draft.category || draft.front?.categories?.[0])];
   if (!front.authors) front.authors=['admin'];
   if (/\$[^$\n]+\$|^\s*\$\$/m.test(draft.body)) front.math=true;
   return `---\n${yaml.dump(front,{lineWidth:-1,noRefs:true,sortKeys:false})}---\n\n${draft.body.trim()}\n`;

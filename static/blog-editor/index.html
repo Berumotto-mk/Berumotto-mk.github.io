@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="/robot-icon.png">
 <title>写博客 · Ma Kai</title>
-<link rel="stylesheet" href="./milkdown/editor.css?v=31c216a76c"><link rel="stylesheet" href="./style.css?v=071eb45720">
-<script type="module" src="./app.js?v=7a3ac0203a"></script>
+<link rel="stylesheet" href="./milkdown/editor.css?v=31c216a76c"><link rel="stylesheet" href="./style.css?v=39996d5565">
+<script type="module" src="./app.js?v=c2e951da6c"></script>
 </head>
 <body>
 <header class="header">
@@ -28,6 +28,12 @@
         <div class="sidebar-heading"><strong>发布设置</strong><button id="close-settings" type="button">关闭</button></div>
         <label for="slug">文章地址 <span>发布后固定</span></label><input id="slug" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required><small id="url-hint"></small>
         <label for="date">发布日期</label><input id="date" type="date" required>
+        <label for="category">栏目</label>
+        <select id="category">
+          <option value="market">市场</option>
+          <option value="technology" selected>技术</option>
+          <option value="life">生活</option>
+        </select>
         <label for="summary">摘要 <span>可选</span></label><textarea id="summary" rows="3" placeholder="用一两句话介绍文章"></textarea>
         <label for="tags">标签 <span>以逗号分隔</span></label><input id="tags" placeholder="机器人, 研究笔记">
         <div class="settings-account"><button id="connect" type="button">连接 GitHub</button><p class="muted">令牌只用于本次会话，草稿保存在此浏览器。</p></div>

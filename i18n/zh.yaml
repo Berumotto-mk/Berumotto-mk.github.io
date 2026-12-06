@@ -1,2 +1,12 @@
 - id: experience
   translation: 工作与研究经历
+- id: blog_categories
+  translation: 博客栏目
+- id: blog_category_market
+  translation: 市场
+- id: blog_category_technology
+  translation: 技术
+- id: blog_category_life
+  translation: 生活
+- id: blog_category_empty
+  translation: 暂无文章。
