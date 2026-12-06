@@ -20,6 +20,7 @@ mounts:
     excludeFiles:
       - _index.md
       - embodied-ai-market-2026/index.md
+      - china-tech-robotics-strategies-2026/index.md
   - source: content/publication
     target: content/publication
     lang: zh
