@@ -13,6 +13,8 @@ zh:
   weight: 2
   hasCJKLanguage: true
   params:
+    locale:
+      date_format: '2006-01-02'
     header:
       navbar:
         logo:
@@ -23,23 +25,23 @@ zh:
         pageRef: /
         weight: 10
       - name: 论文
-        url: /#papers
+        url: '#papers'
         weight: 11
       - name: 博客
-        url: /post/
+        pageRef: /post
         weight: 12
       - name: 动态
-        url: /#news
+        url: '#news'
         weight: 13
       - name: 经历
-        url: /experience/
+        pageRef: /experience
         weight: 20
       - name: 项目
         pageRef: /projects
         weight: 30
       - name: 笔记
-        url: /notes/
+        pageRef: /notes
         weight: 40
       - name: 写博客
-        url: /blog-editor/
+        pageRef: /blog-editor
         weight: 50

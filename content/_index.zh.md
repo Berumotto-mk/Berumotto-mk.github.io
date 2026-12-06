@@ -24,4 +24,34 @@ sections:
           size: cover
           position: center
           parallax: false
+  - block: collection
+    id: papers
+    content:
+      title: 精选论文
+      filters:
+        folders:
+          - publication
+        featured_only: true
+    design:
+      view: article-grid
+      columns: 2
+  - block: collection
+    content:
+      title: 近期论文
+      filters:
+        folders:
+          - publication
+    design:
+      view: citation
+  - block: collection
+    id: news
+    content:
+      title: 最新动态
+      page_type: post
+      count: 5
+      order: desc
+    design:
+      view: date-title-summary
+      spacing:
+        padding: [0, 0, 0, 0]
 ---

@@ -1,0 +1,1 @@
+{{- readFile "static/blog-editor/index.html" | replaceRE `href="(/(?:post/)?)"` `href="/zh$1"` | safeHTML -}}

@@ -1,0 +1,5 @@
+{{- $document := readFile .source -}}
+{{- if eq .page.Lang "zh" -}}
+  {{- $document = replace $document `href="/notes/"` `href="/zh/notes/"` -}}
+{{- end -}}
+{{- $document | safeHTML -}}

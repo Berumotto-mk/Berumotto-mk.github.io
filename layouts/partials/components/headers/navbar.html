@@ -146,7 +146,7 @@
              hreflang="{{ .Language.LanguageCode }}"
              aria-label="{{ if $isChinese }}Switch to Chinese{{ else }}切换到英文{{ end }}"
              class="inline-flex items-center whitespace-nowrap px-3 py-2 text-sm font-semibold text-black hover:text-primary dark:text-white">
-            <span lang="{{ .Language.LanguageCode }}">{{ if $isChinese }}中文{{ else }}EN{{ end }}</span>
+            <span lang="{{ if $isChinese }}en{{ else }}zh-Hans{{ end }}">{{ if $isChinese }}EN{{ else }}中{{ end }}</span>
           </a>
         {{ end }}
       {{ end }}

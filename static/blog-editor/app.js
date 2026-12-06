@@ -4,6 +4,7 @@ import {REPO,BRANCH,newDraft,today,parsePost,postPath,validate,serializePost,dec
 import {setupMilkdown} from './milkdown/editor.js?v=ea459a3795';
 
 const $=id=>document.getElementById(id), apiRoot=`https://api.github.com/repos/${REPO}`;
+const postRoot=location.pathname.startsWith('/zh/')?'/zh/post/':'/post/';
 const fields=['title','slug','date','summary','tags','body'];
 let current=newDraft(), token='', busy=false, timer, previewTimer, unsaved=false, posts=[], objectUrls=[], publishPoll;
 let richEditor, imageUrls=new Map();
@@ -47,7 +48,7 @@ function changed(){
 function publicUrl(){
   const known=posts.find(p=>p.path===current.path)?.url;
   if(known?.startsWith('/')&&!known.startsWith('//'))return known;
-  return `/post/${current.slug||'my-new-post'}/`;
+  return `${postRoot}${current.slug||'my-new-post'}/`;
 }
 function showDraft(draft){
   current=structuredClone(draft);unsaved=false;
@@ -105,9 +106,10 @@ async function refreshPosts(){
     if(token){
       const entries=await api(`/contents/content/post?ref=${BRANCH}`,{},true)||[];
       const known=new Map(posts.map(p=>[p.path,p]));
-      posts=entries.filter(e=>e.type==='dir'||(e.name.endsWith('.md')&&e.name!=='_index.md')).map(e=>{
+      posts=entries.filter(e=>e.type==='dir'||(e.name.endsWith('.md')&&!e.name.startsWith('_index.'))).map(e=>{
         const path=e.type==='dir'?e.path+'/index.md':e.path;
-        return known.get(path)||{path,title:e.name.replace(/\.md$/,''),url:`/post/${e.name.replace(/\.md$/,'')}/`};
+        const slug=e.name.replace(/\.md$/,'');
+        return known.get(path)||{path,title:slug,url:`${postRoot}${slug}/`};
       });
     }
     renderPosts();

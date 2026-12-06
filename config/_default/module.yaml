@@ -10,6 +10,33 @@ imports:
 
 # Install any Hugo Blox within the `hugo-blox/blox/` folder
 mounts:
+  - source: content
+    target: content
+  # Both editions use one source for posts, papers and course notes.
+  - source: content/post
+    target: content/post
+    lang: zh
+    excludeFiles: '_index.md'
+  - source: content/publication
+    target: content/publication
+    lang: zh
+    excludeFiles: '_index.md'
+  - source: content/notes
+    target: content/notes
+    lang: zh
+    excludeFiles: '_index.md'
+  - source: static
+    target: static
+  - source: static/notes
+    target: static/zh/notes
+    excludeFiles:
+      - automatic-control/index.html
+      - foundation-models-and-ai-agents/index.html
+      - natural-language-processing/index.html
+      - reinforcement-learning/index.html
+  - source: static/blog-editor
+    target: static/zh/blog-editor
+    excludeFiles: 'index.html'
   - source: hugo-blox/blox/community
     target: layouts/partials/blox/community/
     includeFiles: '**.html'
