@@ -1,10 +1,11 @@
 import {marked} from './vendor/marked.esm.js';
 import DOMPurify from '/notes/_shared/vendor/purify.es.mjs';
-import {REPO,BRANCH,newDraft,today,parsePost,postPath,validate,serializePost,decode,commitPost} from './core.js?v=a067257375';
+import {REPO,BRANCH,newDraft,today,parsePost,postPath,validate,serializePost,decode,commitPost} from './core.js?v=402f4039c5';
 import {setupMilkdown} from './milkdown/editor.js?v=ea459a3795';
 
 const $=id=>document.getElementById(id), apiRoot=`https://api.github.com/repos/${REPO}`;
-const postRoot=location.pathname.startsWith('/zh/')?'/zh/post/':'/post/';
+const language=location.pathname.startsWith('/zh/')?'zh':'en';
+const postRoot=language==='zh'?'/zh/post/':'/post/';
 const fields=['title','slug','date','summary','tags','body'];
 let current=newDraft(), token='', busy=false, timer, previewTimer, unsaved=false, posts=[], objectUrls=[], publishPoll;
 let richEditor, imageUrls=new Map();
@@ -109,7 +110,8 @@ async function refreshPosts(){
       posts=entries.filter(e=>e.type==='dir'||(e.name.endsWith('.md')&&!e.name.startsWith('_index.'))).map(e=>{
         const path=e.type==='dir'?e.path+'/index.md':e.path;
         const slug=e.name.replace(/\.md$/,'');
-        return known.get(path)||{path,title:slug,url:`${postRoot}${slug}/`};
+        const localizedPath=path.replace(/\.md$/, `.${language}.md`);
+        return known.get(localizedPath)||known.get(path)||{path,title:slug,url:`${postRoot}${slug}/`};
       });
     }
     renderPosts();

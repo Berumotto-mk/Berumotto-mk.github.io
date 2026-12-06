@@ -16,7 +16,7 @@ export function parsePost(source) {
 }
 export function postPath(draft) {
   if (draft.path) {
-    if (!/^content\/post\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.md$/.test(draft.path) || draft.path.endsWith('/_index.md')) throw new Error('文章路径无效');
+    if (!/^content\/post\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.(?:en|zh))?\.md$/.test(draft.path) || /\/_index(?:\.(?:en|zh))?\.md$/.test(draft.path)) throw new Error('文章路径无效');
     return draft.path;
   }
   if (!SLUG.test(draft.slug)) throw new Error('请填写文章地址：使用小写字母、数字和连字符，例如 my-first-post。');

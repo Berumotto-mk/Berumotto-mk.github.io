@@ -12,11 +12,14 @@ imports:
 mounts:
   - source: content
     target: content
-  # Both editions use one source for posts, papers and course notes.
+  # Share untranslated content across editions. Posts with a Chinese
+  # translation use their .zh.md file from the main content mount.
   - source: content/post
     target: content/post
     lang: zh
-    excludeFiles: '_index.md'
+    excludeFiles:
+      - _index.md
+      - embodied-ai-market-2026/index.md
   - source: content/publication
     target: content/publication
     lang: zh
