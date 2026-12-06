@@ -12,6 +12,17 @@ tags:
 
 截至 **2026 年 12 月 7 日**，我更关心三个问题。大厂最容易拿到什么现场数据？机器人做得更好时，哪项既有业务会因此受益？机器人离开自家场景后，还能用同样的成本部署吗？本文用公开财报、产品文档和技术报告来比较八家公司。里程、订单、工位测试和模型基准各有自己的统计口径，不能合计成统一的部署规模。
 
+## 官方产品与演示
+
+- **京东** · [「狼族」机器人产品目录与「智狼」仓储方案](https://lang.jdl.com/) · [「智狼」料箱到人作业视频（京东物流官方频道）](https://www.youtube.com/watch?v=JxZ2GFROBtE) · [JoyInside 硬件交互平台](https://joyinside.com/)
+- **美团** · [第四代索降无人机 M-Drone 4L 与配套接驳机场](https://www.meituan.com/news/NN260522185005269) · [自动物流车与「小黄蜂」产品介绍](https://www.meituan.com/technology) · [「小黄蜂」机场配送案例](https://www.meituan.com/news/NN260227211002715)
+- **阿里巴巴** · [Qwen-Robot 套件](https://qwen.ai/blog?id=qwen-robotsuite) · [Qwen 指挥四足机器人演示](https://qwen.ai/blog?id=qwen3.7&locale=en) · [菜鸟无人车 GT 产品页](https://www.cainiao.com/technology-unmanned-vehicles.html?from=subHeaderClick)
+- **腾讯** · [Tairos 开放平台与宇树 G1 敦煌导览案例](https://tairos.tencent.com/) · [Tairos 模型演示视频](https://tairos.tencent.com/models) · [Apexio 具身智能体演示](https://tairos.tencent.com/apexio/index.html?lang=zh)
+- **华为** · [CloudRobo 开发平台与产品视频](https://www.huaweicloud.com/product/cloudrobo.html) · [与优艾智合合作的工业巡检机器人](https://www.huaweicloud.com/partners/case/jushenzhineng/youaizhihe.html) · [WM1.2 世界模型发布会（回放需登录）](https://www.huaweicloud.com/about/live/261116.html)
+- **小米** · [CyberDog 2 仿生四足机器人产品页](https://www.mi.com/cyberdog2) · [小米技术官网的机器人方向](https://tech.mi.com/tech) · [Xiaomi-Robotics-1 具身模型官方项目](https://github.com/XiaomiRobotics/Xiaomi-Robotics-1)
+- **字节跳动** · [Seed GR-3 与双臂移动机器人 ByteMini 演示](https://seed.bytedance.com/zh/gr3) · [GR-RL 穿鞋带真机演示](https://seed.bytedance.com/zh/gr_rl)
+- **百度** · [Apollo RT6 自动驾驶汽车产品页](https://www.apollo.auto/robotaxi/) · [萝卜快跑服务官网](https://www.apollogo.com/) · [百度智能云与北京人形机器人创新中心合作案例](https://cloud.baidu.com/customer/case/renxing.html)
+
 ## 八家公司的切入点
 
 | 公司 | 可复用的既有业务 | 已公开的机器人进展 | 下一项可验证的商业指标 |
