@@ -2,6 +2,7 @@ import {marked} from './vendor/marked.esm.js';
 import DOMPurify from '/notes/_shared/vendor/purify.es.mjs';
 import {REPO,BRANCH,blogCategory,newDraft,today,parsePost,postPath,validate,serializePost,decode,commitPost} from './core.js?v=70d8ad4aff';
 import {setupMilkdown} from './milkdown/editor.js?v=ea459a3795';
+import {openDraftStore} from './draft-store.js?v=70f14ba8c1';
 
 const $=id=>document.getElementById(id), apiRoot=`https://api.github.com/repos/${REPO}`;
 const language=location.pathname.startsWith('/zh/')?'zh':'en';
@@ -10,38 +11,26 @@ const fields=['title','slug','date','summary','tags','body'];
 let current=newDraft(), token='', busy=false, timer, previewTimer, unsaved=false, posts=[], objectUrls=[], publishPoll;
 let richEditor, imageUrls=new Map();
 current.slug=`post-${today().replaceAll('-','')}-${current.id.slice(0,6)}`;
-const dbReady=new Promise((resolve,reject)=>{
-  const request=indexedDB.open('ma-kai-blog-editor',1);
-  request.onupgradeneeded=()=>request.result.createObjectStore('drafts',{keyPath:'id'});
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(new Error('无法打开浏览器草稿存储，请使用导出草稿备份。'));
-});
+const dbReady=openDraftStore();
 // Always handle storage failures, including browsers with storage disabled.
 dbReady.catch(()=>{});
-async function db(action,value) {
-  const database=await dbReady;
-  return new Promise((resolve,reject)=>{
-    const tx=database.transaction('drafts',action==='getAll'?'readonly':'readwrite');
-    const request=tx.objectStore('drafts')[action](...(value===undefined?[]:[value]));
-    tx.oncomplete=()=>resolve(request.result);
-    tx.onerror=tx.onabort=()=>reject(new Error('草稿保存失败，请导出草稿备份。'));
-  });
-}
+async function listDrafts(){return (await (await dbReady).list()).sort((a,b)=>b.updatedAt-a.updatedAt);}
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
 function readFields(){
   for(const name of fields)current[name]=name==='body'&&richEditor?richEditor.read():$(name).value;
   current.category=$('category').value;
   current.updatedAt=Date.now();
 }
-async function persist(){
+async function persist({allowEmpty=false}={}){
   clearTimeout(timer);readFields();
-  if(!current.path&&!current.title.trim()&&!current.body.trim()&&!current.summary.trim()&&!current.tags.trim()&&!current.assets.length){unsaved=false;return true;}
+  if(!allowEmpty&&!current.path&&!current.title.trim()&&!current.body.trim()&&!current.summary.trim()&&!current.tags.trim()&&!current.assets.length){unsaved=false;return true;}
   const snapshot=structuredClone(current);
   try{
-    await db('put',snapshot);
+    await (await dbReady).save(snapshot);
     if(current.id===snapshot.id && current.updatedAt===snapshot.updatedAt)unsaved=false;
     $('draft-status').textContent='草稿已保存到此浏览器 · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    await draftList();return true;
+    if(!$('article-sidebar').hidden)await draftList();
+    return true;
   }catch(error){$('draft-status').textContent=error.message;return false;}
 }
 function changed(){
@@ -69,20 +58,32 @@ function showDraft(draft){
   status(current.path?'修改会先保存为本地草稿，发布更新后才会公开。':'草稿仅在此浏览器中保存，准备好后点击发布文章。');
   richEditor?.write(current.body);
   togglePanel('article-sidebar','toggle-articles',false);
-  selectView(false);draftList();
+  selectView(false);
 }
 async function draftList(){
   try{
-    const drafts=(await db('getAll')).sort((a,b)=>b.updatedAt-a.updatedAt);
-    $('drafts').replaceChildren();$('draft-empty').hidden=Boolean(drafts.length);
-    for(const draft of drafts){
+    const drafts=await listDrafts();
+    const filter=$('draft-search').value.trim().toLowerCase();
+    const matching=drafts.filter(draft=>(draft.title||'未命名文章').toLowerCase().includes(filter));
+    $('drafts').replaceChildren();$('draft-empty').hidden=Boolean(matching.length);
+    $('draft-empty').textContent=drafts.length?'没有符合条件的草稿':'还没有草稿';
+    for(const draft of matching){
       const button=document.createElement('button');button.type='button';button.className='item';
       button.textContent=draft.title||'未命名文章';button.setAttribute('aria-current',String(current.id===draft.id));
-      const detail=document.createElement('small');detail.textContent=(draft.path?'文章修改稿 · ':'新文章草稿 · ')+new Date(draft.updatedAt).toLocaleDateString();button.append(detail);
-      button.onclick=async()=>{if(busy||current.id===draft.id)return;if(!await persist())return;const latest=(await db('getAll')).find(item=>item.id===draft.id);if(latest)showDraft(latest);};
+      const detail=document.createElement('small');detail.textContent=(draft.published?'文章修改稿 · ':'新文章草稿 · ')+new Date(draft.updatedAt).toLocaleDateString();button.append(detail);
+      button.onclick=async()=>{
+        if(busy)return;
+        if(current.id===draft.id){togglePanel('article-sidebar','toggle-articles',false);return;}
+        setBusy(true);
+        try{
+          if(!await persist())return;
+          const saved=await (await dbReady).get(draft.id);
+          if(saved)showDraft(saved);
+        }catch(error){status(error.message,true);}finally{setBusy(false);}
+      };
       $('drafts').append(button);
     }
-  }catch(error){$('draft-empty').textContent=error.message;}
+  }catch(error){$('draft-empty').hidden=false;$('draft-empty').textContent=error.message;}
 }
 function renderPosts(){
   $('posts').replaceChildren();
@@ -192,6 +193,17 @@ for(const name of fields.filter(name=>name!=='body'))$(name).addEventListener('i
 $('category').addEventListener('change',changed);
 $('editor').onsubmit=event=>event.preventDefault();
 $('write-tab').onclick=()=>selectView(false);$('preview-tab').onclick=()=>{readFields();selectView(true);};
+$('save-draft').onclick=async()=>{
+  if(busy)return;
+  setBusy(true);
+  try{
+    if(await persist({allowEmpty:true})){
+      status('草稿已保存在此浏览器，下次打开草稿箱即可继续写。');
+    }else{
+      status($('draft-status').textContent,true);
+    }
+  }finally{setBusy(false);}
+};
 $('new').onclick=async()=>{if(busy)return;if(!await persist())return;const draft=newDraft();draft.slug=`post-${today().replaceAll('-','')}-${draft.id.slice(0,6)}`;showDraft(draft);await persist();$('title').focus();};
 $('refresh').onclick=refreshPosts;
 $('connect').onclick=()=>{
@@ -278,11 +290,19 @@ async function start(){
     status('可视化编辑器暂不可用，已切换到 Markdown，草稿功能仍可使用。',true);
   }
   await refreshPosts();
-  try{const drafts=await db('getAll');drafts.sort((a,b)=>b.updatedAt-a.updatedAt);showDraft(drafts[0]||current);}catch{showDraft(current);}
+  try{
+    const [latest]=await listDrafts();
+    showDraft((latest&&await (await dbReady).get(latest.id))||current);
+  }catch(error){showDraft(current);status(error.message,true);}
   setBusy(false);
 }
 function togglePanel(panel,button,open){$(panel).hidden=!open;$(button).setAttribute('aria-expanded',String(open));}
-$('toggle-articles').onclick=()=>togglePanel('article-sidebar','toggle-articles',$('article-sidebar').hidden);
+$('toggle-articles').onclick=()=>{
+  const opening=$('article-sidebar').hidden;
+  togglePanel('article-sidebar','toggle-articles',opening);
+  if(opening)draftList();
+};
+$('draft-search').addEventListener('input',draftList);
 $('close-articles').onclick=()=>togglePanel('article-sidebar','toggle-articles',false);
 $('toggle-settings').onclick=()=>togglePanel('settings-panel','toggle-settings',$('settings-panel').hidden);
 $('close-settings').onclick=()=>togglePanel('settings-panel','toggle-settings',false);

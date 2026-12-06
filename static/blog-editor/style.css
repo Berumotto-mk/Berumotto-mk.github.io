@@ -13,3 +13,26 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+#save-draft {
+  border-color: var(--line);
+  color: var(--accent);
+}
+
+#draft-search {
+  width: 100%;
+  border: 1px solid #dfe7e2;
+  border-radius: 6px;
+  padding: .45rem .6rem;
+  font-size: .875rem;
+}
+
+@media (max-width: 420px) {
+  .header {
+    gap: .35rem;
+  }
+
+  .header button {
+    padding-inline: .45rem;
+  }
+}

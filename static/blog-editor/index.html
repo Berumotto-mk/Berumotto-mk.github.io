@@ -4,19 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="/robot-icon.png">
 <title>写博客 · Ma Kai</title>
-<link rel="stylesheet" href="./milkdown/editor.css?v=31c216a76c"><link rel="stylesheet" href="./style.css?v=39996d5565">
-<script type="module" src="./app.js?v=c2e951da6c"></script>
+<link rel="stylesheet" href="./milkdown/editor.css?v=31c216a76c"><link rel="stylesheet" href="./style.css?v=46e430ebb6">
+<script type="module" src="./app.js?v=69f0287790"></script>
 </head>
 <body>
 <header class="header">
-  <div class="header-start"><button id="toggle-articles" type="button" aria-expanded="false" aria-controls="article-sidebar">文章</button><a class="brand" href="/">Ma Kai <span>/ Blog</span></a></div>
-  <div class="header-end"><span id="draft-status" role="status">本地草稿</span><a id="view" hidden target="_blank" rel="noopener">查看文章</a><button id="toggle-settings" type="button" aria-expanded="false" aria-controls="settings-panel">发布设置</button><button id="publish" class="primary" type="button">发布文章</button></div>
+  <div class="header-start"><button id="toggle-articles" type="button" aria-expanded="false" aria-controls="article-sidebar">草稿箱</button><a class="brand" href="/">Ma Kai <span>/ Blog</span></a></div>
+  <div class="header-end">
+    <span id="draft-status" role="status">本地草稿</span>
+    <a id="view" hidden target="_blank" rel="noopener">查看文章</a>
+    <button id="toggle-settings" type="button" aria-expanded="false" aria-controls="settings-panel">发布设置</button>
+    <button id="save-draft" type="button">存草稿</button>
+    <button id="publish" class="primary" type="button">发布文章</button>
+  </div>
 </header>
 <div class="layout">
-  <aside id="article-sidebar" class="sidebar" hidden>
-    <div class="sidebar-heading"><strong>文章</strong><button id="close-articles" type="button" aria-label="关闭文章列表">关闭</button></div>
+  <aside id="article-sidebar" class="sidebar" aria-labelledby="draft-box-title" hidden>
+    <div class="sidebar-heading"><strong id="draft-box-title">草稿箱</strong><button id="close-articles" type="button" aria-label="关闭草稿箱">关闭</button></div>
     <button id="new" class="primary" type="button">＋ 新建文章</button>
-    <h2>本地草稿</h2><p id="draft-empty" class="muted">还没有草稿</p><div id="drafts"></div>
+    <h2>本地草稿</h2>
+    <input id="draft-search" type="search" aria-label="按标题搜索草稿" placeholder="按标题搜索草稿">
+    <p id="draft-empty" class="muted">还没有草稿</p><div id="drafts"></div>
     <div class="list-heading"><h2>网站文章</h2><button id="refresh" type="button">刷新</button></div><p id="list-status" role="status" class="muted">正在加载文章…</p><div id="posts"></div>
     <nav><a href="/post/">查看博客</a><a href="/">返回主页</a></nav>
   </aside>
